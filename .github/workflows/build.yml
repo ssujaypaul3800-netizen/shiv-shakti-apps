@@ -14,7 +14,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Install Gradle 8.4
         run: |
           curl -fsSL https://services.gradle.org/distributions/gradle-8.4-bin.zip -o gradle.zip
@@ -22,6 +21,9 @@ jobs:
           echo "$HOME/gradle-8.4/bin" >> $GITHUB_PATH
       - name: Build debug APKs
         run: gradle assembleDebug --no-daemon --stacktrace
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
       - name: Collect APKs
         run: |
           mkdir -p out
